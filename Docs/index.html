@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="译页是支持中英互译的 Chrome AI 翻译插件。翻译整页、查阅选中的段落，或用几行总结快速了解网页。">
+  <title>译页 · Chrome AI 翻译插件</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="select" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m2-10 11 4-5 2-2 5z"/></symbol>
+  <symbol id="sum" viewBox="0 0 24 24"><path d="M3 6h8M3 12h10M3 18h16M18 2q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path d="M9 21v-3c0-1 .2-1.5.6-2C5 15.5 3 13 3 9.8A6 6 0 0 1 4.6 6 5 5 0 0 1 5 2.5c1.4 0 3.4 1 4 1.5a12 12 0 0 1 6 0c1-.7 2.6-1.5 4-1.5.5 1 .7 2.4.4 3.5A6 6 0 0 1 21 10c0 3-2 5.5-6.6 6 .4.5.6 1 .6 2v3M9 19c-5 1-4-3-6-3"/></symbol>
+</svg>
+<header><nav class="wrap" aria-label="主导航">
+  <a class="logo" href="#top"><img src="icon.png" alt="" width="36" height="36">译页</a>
+  <div class="links">
+    <a href="#features">核心功能</a><a href="#install">安装指南</a>
+    <a class="github" href="https://github.com/xingxing98/Translation_plugin_demo"><svg><use href="#git"/></svg>GitHub</a>
+  </div>
+  <a class="primary small" href="yiye-1.1.0.zip" download><svg><use href="#down"/></svg>下载插件</a>
+</nav></header>
+<main>
+  <section class="hero">
+    <div class="wrap stage">
+      <div class="intro">
+        <div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.4"/><path d="M12 7.6h9M8.2 14.2 4 6.5m12 7.3-4.8 8"/></svg>Chrome AI 翻译插件</div>
+        <h1>跨越语言，<br>读懂每一页。</h1>
+        <p>用 AI 翻译整页、查阅选中文字，或快速总结长文。<br class="wide">中英双向切换，阅读始终留在原网页。</p>
+        <div class="buttons">
+          <a class="primary" href="yiye-1.1.0.zip" download><svg><use href="#down"/></svg>下载 Chrome 插件</a>
+          <a class="outline" href="#features"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>体验演示</a>
+        </div>
+      </div>
+      <div class="translation" aria-label="中英翻译示例">
+        <div class="sheet first">
+          <div class="language"><span>A</span>English</div>
+          <p lang="en">The mountains are calling<br>and <mark>I must go.</mark></p>
+          <svg class="pointer" viewBox="0 0 32 36" aria-hidden="true"><path d="M3 3 29 18 17 21 12 33Z"/></svg>
+        </div>
+        <div class="sheet second">
+          <div class="language"><span>文</span>简体中文<button data-copy="山在呼唤，我要出发。" aria-label="复制中文译文"><svg><use href="#copy"/></svg></button></div>
+          <p>山在呼唤，我要出发。</p>
+        </div>
+        <button id="reverse" aria-label="交换示例语言" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="features" class="wrap block">
+    <h2>一篇网页，三种读法</h2>
+    <div class="showcase">
+      <div class="modes" role="group" aria-label="选择演示功能">
+        <button aria-pressed="true" data-mode="page"><svg><use href="#globe"/></svg><span>全页面翻译<small>保留网页排版，随时切回原文对照。</small></span></button>
+        <button aria-pressed="false" data-mode="word"><svg><use href="#select"/></svg><span>划词翻译<small>选中陌生词句，点击「译」查看译文。</small></span></button>
+        <button aria-pressed="false" data-mode="summary"><svg><use href="#sum"/></svg><span>网页总结<small>先看长文要点，再决定从哪里细读。</small></span></button>
+      </div>
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>网页演示</span><img src="icon.png" width="22" alt=""></div>
+        <article aria-live="polite">
+          <button id="original">恢复原文</button>
+          <h3>山间的云海</h3>
+          <p id="body">日落之后，山坡上的空气逐渐冷却，沿坡滑入谷底。清晨，低处的水汽凝结成雾。从山脊望去，白雾如海，只有山峰露出水面。</p>
+          <aside hidden><b></b><p></p></aside>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="install"><div class="wrap block">
+    <h2>在 Chrome 中安装译页</h2>
+    <ol>
+      <li><h3>下载并解压</h3><p>在电脑上下载 v1.1.0 安装包。解压后，将 <code>extension</code> 文件夹保存在固定位置。</p><a class="primary small" href="yiye-1.1.0.zip" download><svg><use href="#down"/></svg>下载安装包</a></li>
+      <li><h3>加载扩展程序</h3><p>将下方地址粘贴到 Chrome 地址栏。打开「开发者模式」，点击「加载已解压的扩展程序」，选择 <code>extension</code> 文件夹。</p><button class="outline small" data-copy="chrome://extensions/"><code>chrome://extensions/</code><svg><use href="#copy"/></svg></button></li>
+      <li><h3>连接 AI 服务</h3><p>点击工具栏中的译页图标，填写兼容 OpenAI 协议的 Base URL、API Key 和模型名。测试连接并保存，刷新网页即可使用。</p></li>
+    </ol>
+    <p class="note">API Key 保存在本机。翻译和总结时，相关文字会发送到你配置的服务，可能产生 API 费用。</p>
+  </div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img src="icon.png" alt="" width="28">译页</a><a href="https://github.com/xingxing98/Translation_plugin_demo">GitHub 仓库 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<div id="toast" role="status"></div>
+</body>
+</html>
