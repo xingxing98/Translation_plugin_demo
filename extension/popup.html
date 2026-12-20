@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>译页</title>
+<link rel="stylesheet" href="popup.css">
+<header><img src="icon.png" width="32" alt=""><strong>译页</strong>
+<button id="settings" aria-label="接口设置"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></button></header>
+<main>
+<button id="swap" title="切换翻译方向">
+<span id="from"></span><svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg><span id="to"></span>
+</button>
+<button id="page" class="primary"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>翻译整页</span></button>
+<button id="summary"><svg viewBox="0 0 24 24"><path d="M3 6h9M3 12h12M3 18h16M18 2q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z"/></svg>网页总结</button>
+<label class="row">划词翻译<input id="enabled" type="checkbox" role="switch"></label>
+<small>选中文字后，点击「译」查看译文</small>
+</main>
+<form hidden>
+<h2>接口设置</h2>
+<label>Base URL<input id="base" type="url" required></label>
+<label>API Key<input id="key" type="password" autocomplete="off" placeholder="输入 API Key" required></label>
+<label>模型<input id="model" required></label>
+<small>密钥保存在本机。翻译或总结时，相关文字会发送到上方服务。</small>
+<div><button type="button" id="test">测试连接</button><button class="primary">保存设置</button></div>
+</form>
+<output role="status"></output>
+<script src="popup.js"></script>
+</html>

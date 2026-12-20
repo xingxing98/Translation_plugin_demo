@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{width:340px;margin:0;padding:18px 20px 21px;color:#162f37;font:14px "Segoe UI","Microsoft YaHei",sans-serif}
+header,div,.row,button{display:flex;align-items:center;gap:10px}
+header{margin-bottom:20px;font-size:20px;letter-spacing:1px}
+button{font:inherit;font-weight:600;justify-content:center;background:white;color:inherit;border:1px solid #d9e4e2;border-radius:11px;height:44px;width:100%;cursor:pointer}
+button:hover{background:#eff7f6}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.65;cursor:wait}
+svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#settings{margin-left:auto;width:auto;height:32px;border:0;color:#52676d}
+#swap{background:#e6f7f2;border:0;height:66px;font-size:17px;margin-bottom:16px}
+#swap span{flex:1}
+#swap svg{color:#00796e;width:23px}
+#swap:hover svg{transform:rotate(180deg);transition:.28s}
+#to{color:#00796e}
+.primary{background:#00796e;color:white;border:0}
+.primary:hover{background:#006058}
+#summary{margin-top:9px}
+.row{margin-top:20px;border-top:1px solid #e4ecea;padding-top:16px;justify-content:space-between;cursor:pointer}
+#enabled{appearance:none;margin:0;width:36px;height:21px;padding:3px;background:#b3c2c1;border-radius:14px;cursor:pointer}
+#enabled:checked{background:#00796e}
+#enabled:before{display:block;content:"";width:15px;height:15px;background:white;border-radius:50%}
+#enabled:checked:before{margin-left:auto}
+small,output{display:block;color:#607482;font-size:12px;line-height:1.6;margin-top:5px}
+output:empty{display:none}
+output{margin-top:12px;color:#00796e}
+.error{color:#ac3526}
+h2{font-size:16px}
+form label{display:block;margin-bottom:12px;font-weight:600}
+form input{display:block;margin-top:5px;width:100%;padding:10px;border-radius:8px;border:1px solid #ccd9d9;font:14px "Segoe UI",sans-serif}
+div{margin-top:16px}
+:focus-visible{outline:2px solid #009d89;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#swap:hover svg{transition:none}}

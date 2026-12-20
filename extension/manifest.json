@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "译页 · AI 翻译与总结",
+  "description": "中英整页翻译、划词翻译和网页总结，支持 OpenAI 兼容接口。",
+  "version": "1.0.0",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "icons": {"128": "icon.png"},
+  "action": {"default_popup": "popup.html", "default_title": "译页"},
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://*/*", "http://*/*"],
+    "js": ["page.js"]
+  }]
+}
