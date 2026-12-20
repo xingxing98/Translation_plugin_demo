@@ -51,6 +51,12 @@
     return result.value
   }
 
+  function record(kind, target, source, output) {
+    const excerpt = text => text.length > 6000 ? text.slice(0,6000) + '…' : text
+    return request('record', {kind, source:excerpt(source), output:excerpt(output)}, target)
+      .catch(console.warn)
+  }
+
   function restore() {
     ++generation
     for (const [node, {before, after}] of originals) {
@@ -123,7 +129,11 @@
         node.data = after
       }
     }
-    show('整页翻译', '已翻译 ' + originals.size + ' 处文字', true)
+    if (originals.size) {
+      const rows = Array.from(originals.values())
+      await record('page', target, rows.map(r=>r.before.trim()).join('\n'), rows.map(r=>r.after.trim()).join('\n'))
+    }
+    if (generation === id) show('整页翻译', '已翻译 ' + originals.size + ' 处文字', true)
   }
 
   async function summarize(target, id) {
@@ -141,7 +151,11 @@
         summaries.push(await request('summary', group.join('\n'), target))
         if (generation !== id) return
       }
-      if (summaries.length === 1) return show('网页总结', summaries[0], false, true)
+      if (summaries.length === 1) {
+        await record('summary', target, texts.join('\n'), summaries[0])
+        if (generation === id) show('网页总结', summaries[0], false, true)
+        return
+      }
       groups = batches(summaries.map(s => s.slice(0, 3000)), 12000)
     }
   }
@@ -153,6 +167,7 @@
       if (type === 'summary') return summarize(target, id)
       show('划词翻译', '正在翻译…')
       const output = await request('selection', text, target)
+      if (generation === id) await record(type, target, text, output)
       if (generation === id) show('划词翻译', output, false, true)
     }
     start().catch(e => {
@@ -188,7 +203,7 @@
     trigger.style.top = Math.max(4, Math.min(innerHeight - 44, rect.bottom + 5)) + 'px'
     trigger.onclick = () => {
       if (text.length > 6000) return show('划词翻译', '请一次选择不超过 6000 个字符')
-      const target = /\p{Script=Han}/u.test(text) ? 'en' : 'zh'
+      const target = prefs.autoSelection ? (/\p{Script=Han}/u.test(text) ? 'en' : 'zh') : prefs.target
       run('selection', target, text)
     }
   })

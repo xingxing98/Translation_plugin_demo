@@ -1,4 +1,5 @@
 chrome.storage.local.setAccessLevel({accessLevel: 'TRUSTED_CONTEXTS'})
+importScripts('records.js')
 
 async function complete(config, instruction, input) {
   const {key, base, model} = config
@@ -31,6 +32,7 @@ async function complete(config, instruction, input) {
     throw Error('HTTP ' + response.status + ' · ' + (hints[response.status] || '服务异常，请稍后重试'))
   }
   const result = await response.json().catch(() => null)
+  await enqueue(() => countUsage(result?.usage)).catch(console.warn)
   const choice = result?.choices?.[0]
   if (choice?.finish_reason === 'length') throw Error('输出超出模型限制')
   const output = choice?.message?.content?.trim()
@@ -39,11 +41,18 @@ async function complete(config, instruction, input) {
 }
 
 async function handle({type, data, target}, sender) {
-  const config = await chrome.storage.local.get(null)
-  if (type === 'prefs') return {enabled: config.enabled !== false, target: config.target || 'zh'}
-  if (type === 'test' && sender.url === chrome.runtime.getURL('popup.html')) {
+  const panel = sender.url?.split('#')[0] === chrome.runtime.getURL('panel.html')
+  if (type === 'record' && sender.tab && !sender.tab.incognito) {
+    return enqueue(() => saveRecord(data, target, sender))
+  }
+  if (type === 'erase' && panel) return enqueue(() => erase(data))
+  if (type === 'prefs') {
+    return chrome.storage.local.get({enabled:true, target:'zh', autoSelection:true})
+  }
+  if (type === 'test' && (panel || sender.url === chrome.runtime.getURL('popup.html'))) {
     return complete(data, 'Reply with OK.', 'Ping')
   }
+  const config = await chrome.storage.local.get(['key','base','model'])
   const lang = target === 'en' ? 'English' : 'Simplified Chinese'
   if (type === 'summary') {
     return complete(config, 'Summarize the key facts in ' + lang + '. Give a brief overview and up to five concise bullet points. Omit navigation, links and commentary about the task or input. Plain text, no Markdown headings.', data)

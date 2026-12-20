@@ -1,10 +1,4 @@
-const $ = selector => document.querySelector(selector)
 let target, translated = false
-
-function notice(message = '', error = false) {
-  $('output').textContent = message
-  $('output').className = error ? 'error' : ''
-}
 
 function showSettings(open) {
   $('form').hidden = !open
@@ -59,17 +53,6 @@ $('#swap').onclick = async () => {
   notice('译文和总结将使用' + $('#to').textContent)
 }
 
-function config() {
-  const url = new URL($('#base').value.trim())
-  if (url.username || url.password || url.search || url.hash ||
-      !(url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)))) {
-    throw Error('请填写 HTTPS 地址或本机 HTTP 地址，不含查询参数')
-  }
-  const key = $('#key').value.trim(), model = $('#model').value.trim()
-  if (!key || !model) throw Error('请填写密钥和模型')
-  return {base:url.href.replace(/\/+$/, ''), key, model}
-}
-
 $('form').onsubmit = async e => {
   e.preventDefault()
   try {
@@ -78,21 +61,15 @@ $('form').onsubmit = async e => {
     notice('设置已保存')
   } catch (e) { notice(e.message, true) }
 }
-$('#test').onclick = async () => {
-  if (!$('form').reportValidity()) return
-  try {
-    $('#test').disabled = true
-    notice('正在测试连接…')
-    const result = await chrome.runtime.sendMessage({type:'test', data:config()})
-    notice(result.error || '连接成功', !!result.error)
-  } catch (e) { notice(e.message, true) }
-  finally { $('#test').disabled = false }
-}
-
-chrome.storage.local.get(null).then(c => {
-  $('#base').value = c.base || 'https://api.deepseek.com'
-  $('#model').value = c.model || 'deepseek-v4.1-flash'
-  $('#key').value = c.key || ''
+$('#manage').onclick = () => chrome.runtime.openOptionsPage()
+chrome.storage.local.onChanged.addListener(changes => {
+  if (changes.target) {
+    target = changes.target.newValue
+    updateLanguage()
+  }
+})
+chrome.storage.local.get(preferenceKeys).then(c => {
+  fillConfig(c)
   $('#enabled').checked = c.enabled !== false
   target = c.target || 'zh'
   updateLanguage()

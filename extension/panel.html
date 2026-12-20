@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>译页 · 管理面板</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="panel.css">
+<header><nav>
+  <img src="icon.png" width="34" alt=""><strong>译页</strong>
+  <a href="#overview">历史与用量</a><a href="#config">翻译设置</a>
+</nav></header>
+<main>
+<section id="overview">
+  <div class="line"><h1>Token 用量</h1>
+    <select id="range" aria-label="统计范围"><option value="all">全部时间</option><option value="7">最近 7 天</option><option value="1">今天</option></select>
+  </div>
+  <div class="report">
+    <div>
+      <span>累计消耗</span><div id="total">0</div>
+      <div class="metrics">
+        <div>输入<b id="input">0</b></div><div>输出<b id="output">0</b></div><div>请求次数<b id="calls">0</b></div>
+      </div>
+    </div>
+    <div><span>近 7 天消耗</span><div id="chart"></div></div>
+  </div>
+  <p id="note"></p>
+  <div class="line"><h2>翻译历史</h2><button class="text" id="clear">清空历史</button></div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="搜索原文、译文或网站" aria-label="搜索历史">
+    <select id="kind" aria-label="筛选类型"><option value="">全部类型</option><option value="page">整页翻译</option><option value="selection">划词翻译</option><option value="summary">网页总结</option></select>
+  </div>
+  <div id="records"></div>
+  <p id="limit"></p>
+</section>
+<section id="config" hidden>
+  <h1>翻译设置</h1>
+  <article>
+    <h2>翻译方向</h2>
+    <div class="direction">
+      <label>原语言<select id="source"><option value="en">English</option><option value="zh">简体中文</option></select></label>
+      <button id="swap" aria-label="交换语言">⇄</button>
+      <label>目标语言<select id="target"><option value="zh">简体中文</option><option value="en">English</option></select></label>
+    </div>
+    <p>更改后自动生效，网页总结使用目标语言。</p>
+    <label><input id="autoSelection" type="checkbox"> 划词时自动识别中英文，翻译为另一种语言</label>
+  </article>
+  <form>
+    <h2>接口配置</h2>
+    <label>Base URL<input id="base" type="url" required></label>
+    <label>API Key<input id="key" type="password" autocomplete="off" placeholder="输入 API Key" required></label>
+    <label>模型<input id="model" required></label>
+    <p>密钥保存在当前浏览器。仅向你配置的服务发送请求。</p>
+    <div class="actions"><button class="primary">保存配置</button><button type="button" id="test">测试连接</button><output role="status"></output></div>
+  </form>
+  <article><h2>本地历史</h2>
+    <label><input id="remember" type="checkbox"> 保存翻译和总结记录</label>
+    <p>最多保留 100 条，每条原文和结果各保留前 6,000 个字符。关闭后保留已有记录，Token 统计继续更新。</p>
+  </article>
+</section>
+</main>
+<dialog aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">清空全部翻译历史？</h2>
+  <p>删除后无法恢复。Token 统计会保留。</p>
+  <div class="actions"><button id="cancel" autofocus>取消</button><button id="confirm">确认清空</button></div>
+</dialog>
+<script src="settings.js"></script>
+<script src="panel.js"></script>
+</html>

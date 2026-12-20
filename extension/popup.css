@@ -31,3 +31,4 @@ form input{display:block;margin-top:5px;width:100%;padding:10px;border-radius:8p
 div{margin-top:16px}
 :focus-visible{outline:2px solid #009d89;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#swap:hover svg{transition:none}}
+#manage{margin-top:12px;height:34px;border:0;font-size:13px;color:#00796e;background:#eff7f6}
